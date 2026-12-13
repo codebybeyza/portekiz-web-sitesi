@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portekiz Ekonomisi | Güncel Ekonomik Veriler, GSMH, İthalat ve İhracat (Hafta 6)</title>
+
+  <!-- Favicon: Portekiz Bayrağı -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/flag-of-portugal.svg">
+
+  <!-- CSS Dosyası -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* ===================================================================
+       EKONOMİ SAYFASI ÖZEL STİLLERİ
+       =================================================================== */
+    .econ-hero {
+      background: linear-gradient(135deg, rgba(4, 106, 56, 0.45) 0%, rgba(255, 196, 0, 0.22) 50%, rgba(218, 41, 28, 0.42) 100%),
+                  url('assets/images/parque-das-nacoes.jpg') center/cover no-repeat;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 4.5rem 2rem;
+      text-align: center;
+      margin-bottom: 3.5rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), var(--shadow-glow);
+    }
+    .econ-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(7, 14, 10, 0.74) 0%, rgba(7, 14, 10, 0.93) 100%);
+      pointer-events: none;
+    }
+    .econ-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .week-badge {
+      display: inline-block;
+      background: rgba(255, 196, 0, 0.15);
+      border: 1px solid var(--pt-gold);
+      color: var(--pt-gold);
+      padding: 6px 18px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 1.2rem;
+      text-transform: uppercase;
+    }
+    .econ-hero-title {
+      font-family: 'Cinzel', serif;
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+    }
+    .econ-hero-desc {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    /* KPI Kartları */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.7rem 1.35rem;
+      text-align: center;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--pt-gold);
+      box-shadow: 0 12px 30px rgba(255, 196, 0, 0.15);
+    }
+    .kpi-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--pt-green), var(--pt-gold), var(--pt-red));
+    }
+    .kpi-icon {
+      font-size: 2.1rem;
+      margin-bottom: 0.5rem;
+    }
+    .kpi-number {
+      font-family: 'Cinzel', serif;
+      font-size: 2.05rem;
+      font-weight: 900;
+      color: var(--pt-gold);
+      margin-bottom: 0.35rem;
+    }
+    .kpi-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.35rem;
+    }
+    .kpi-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Veri Paneli ve Tablolar */
+    .data-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2.2rem;
+      margin-bottom: 3.5rem;
+    }
+    .econ-table-wrap {
+      overflow-x: auto;
+    }
+    .econ-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+    .econ-table thead tr {
+      border-bottom: 2px solid var(--pt-gold);
+      color: var(--pt-gold);
+    }
+    .econ-table th,
+    .econ-table td {
+      padding: 13px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .econ-table tbody tr:hover {
+      background: rgba(255, 196, 0, 0.04);
+    }
+    .trend-up {
+      color: #a5d6a7;
+      font-weight: 700;
+    }
+    .trend-down-good {
+      color: #81d4fa;
+      font-weight: 700;
+    }
+
+    /* Bar Grafikleri */
+    .bar-row {
+      display: grid;
+      grid-template-columns: 165px 1fr 75px;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.05rem;
+    }
+    @media (max-width: 600px) {
+      .bar-row {
+        grid-template-columns: 120px 1fr 60px;
+        gap: 0.6rem;
+      }
+      .econ-hero-title {
+        font-size: 2rem;
+      }
+    }
+    .bar-label {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .bar-track {
+      background: rgba(255, 255, 255, 0.08);
+      height: 18px;
+      border-radius: 9px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 9px;
+      background: linear-gradient(90deg, var(--pt-green), var(--pt-gold));
+    }
+    .bar-fill.import-bar {
+      background: linear-gradient(90deg, var(--pt-red-dark), var(--pt-gold));
+    }
+    .bar-value {
+      font-weight: 700;
+      color: var(--pt-gold);
+      text-align: right;
+      font-size: 0.9rem;
+    }
+
+    /* Sektör Görsel Kartları */
+    .sectors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.8rem;
+      margin-bottom: 3.5rem;
+    }
+    .sector-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+    .sector-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--pt-gold);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+    }
+    .sector-img-wrap {
+      height: 210px;
+      position: relative;
+      overflow: hidden;
+      background: #0d1a12;
+    }
+    .sector-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .sector-card:hover .sector-img {
+      transform: scale(1.07);
+    }
+    .sector-tag {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(7, 14, 10, 0.88);
+      color: var(--pt-gold);
+      border: 1px solid var(--pt-gold);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .sector-body {
+      padding: 1.6rem;
+      flex: 1;
+    }
+    .sector-body h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.3rem;
+      color: #fff;
+      margin-bottom: 0.6rem;
+    }
+    .sector-body p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* İhracat / İthalat Sekmeleri */
+    .trade-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .trade-tab-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.7rem 1.5rem;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .trade-tab-btn:hover,
+    .trade-tab-btn.active {
+      background: var(--pt-gold);
+      color: #000;
+      border-color: var(--pt-gold);
+      box-shadow: 0 4px 18px rgba(255, 196, 0, 0.35);
+    }
+    .trade-panel {
+      display: none;
+    }
+    .trade-panel.active {
+      display: block;
+      animation: fadeIn 0.35s ease;
+    }
+    .trade-split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    @media (max-width: 900px) {
+      .trade-split-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .product-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .product-list li {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1.1rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .product-name {
+      font-weight: 600;
+      color: var(--text-main);
+      font-size: 0.93rem;
+    }
+    .product-sub {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+    .product-share {
+      background: rgba(255, 196, 0, 0.14);
+      color: var(--pt-gold);
+      border: 1px solid rgba(255, 196, 0, 0.35);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    /* Türkiye - Portekiz & Hesaplayıcı */
+    .dual-econ-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 3.5rem;
+    }
+    @media (max-width: 900px) {
+      .dual-econ-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .econ-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+    }
+    .econ-box h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.4rem;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+    .calc-input-group {
+      margin-bottom: 1rem;
+    }
+    .calc-input-group label {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+      font-weight: 600;
+    }
+    .calc-input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: rgba(0, 0, 0, 0.45);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .calc-result {
+      background: rgba(4, 106, 56, 0.18);
+      border: 1px solid rgba(13, 138, 77, 0.5);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      margin-top: 1rem;
+      color: #c8e6c9;
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ÜST MENÜ (HEADER & NAVBAR) -->
+  <header class="main-header">
+    <div class="nav-container">
+      <a href="index.html" class="logo-area" title="Portekiz Ana Sayfa">
+        <img src="assets/images/flag-of-portugal.svg" alt="Portekiz Bayrağı" class="logo-flag-icon">
+        <span class="logo-text">PORTUGAL</span>
+      </a>
+
+      <!-- 10 Haftalık Menü -->
+      <nav class="nav-menu-wrapper">
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="index.html">Ana Sayfa</a></li>
+          <li class="nav-item"><a href="cografya.html">Coğrafya</a></li>
+          <li class="nav-item"><a href="tarih.html">Tarih</a></li>
+          <li class="nav-item"><a href="kultur.html">Kültür</a></li>
+          <li class="nav-item"><a href="turizm.html">Turizm</a></li>
+          <li class="nav-item"><a href="mutfak.html">Mutfak</a></li>
+          <li class="nav-item active"><a href="ekonomi.html">Ekonomi</a></li>
+          <li class="nav-item"><a href="hafta-7.html">Hafta 7</a></li>
+          <li class="nav-item"><a href="hafta-8.html">Hafta 8</a></li>
+          <li class="nav-item"><a href="hafta-9.html">Hafta 9</a></li>
+          <li class="nav-item"><a href="hafta-10.html">Hafta 10</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ANA İÇERİK ALANI -->
+  <main class="container" style="padding-top: 2rem;">
+
+    <!-- HERO BÖLÜMÜ -->
+    <section class="econ-hero">
+      <div class="econ-hero-content">
+        <span class="week-badge">📊 HAFTA 6 • AVRO BÖLGESİ'NİN DİRENÇLİ EKONOMİSİ</span>
+        <h1 class="econ-hero-title">Portekiz Ekonomisi &amp; Dış Ticaret</h1>
+        <p class="econ-hero-desc">
+          Avrupa Birliği ve Avro Bölgesi üyesi olan Portekiz; yüksek katma değerli hizmet sektörü, küresel mantar meşesi liderliği, gelişen otomotiv ve teknoloji ekosistemiyle Güney Avrupa'nın en istikrarlı büyüme gösteren ekonomilerinden biridir.
+        </p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+          <a href="#makro-veriler" class="btn btn-primary" style="background: var(--pt-gold); color: #000; font-weight: 700; padding: 12px 24px; border-radius: 8px; text-decoration: none;">💶 GSMH &amp; Güncel Veriler</a>
+          <a href="#ithalat-ihracat" class="btn btn-secondary" style="background: rgba(255,255,255,0.1); border: 1px solid var(--border-color); color: #fff; padding: 12px 24px; border-radius: 8px; text-decoration: none;">🚢 İthalat &amp; İhracat</a>
+          <a href="#turkiye-ticaret" class="btn btn-secondary" style="background: rgba(255,255,255,0.1); border: 1px solid var(--border-color); color: #fff; padding: 12px 24px; border-radius: 8px; text-decoration: none;">🇹🇷 Türkiye İlişkileri</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 1: GÜNCEL EKONOMİK VERİLER & GSMH (KPI KARTLARI) -->
+    <section id="makro-veriler">
+      <div style="text-align: center; margin-bottom: 2.2rem;">
+        <span style="color: var(--pt-gold); font-weight: 700; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px;">IMF, Eurostat &amp; INE Portugal Verileri</span>
+        <h2 style="font-family: 'Cinzel', serif; font-size: 2.2rem; color: #fff; margin-top: 0.4rem;">Güncel Ekonomik Veriler &amp; GSMH (GSYİH)</h2>
+        <p style="color: var(--text-muted); max-width: 740px; margin: 0.6rem auto 0;">
+          Portekiz'in 2025 gerçekleşen ve 2026 güncel makroekonomik büyüklükleri, büyüme performansı ve yaşam standartları göstergeleri:
+        </p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-icon">🏛️</div>
+          <div class="kpi-number">$375 Mrd</div>
+          <div class="kpi-title">Nominal GSYİH (GSMH)</div>
+          <div class="kpi-desc">2026 IMF tahmini (~2025 yılı $347 Milyar USD). AB ortalamasının üzerinde istikrarlı büyüme.</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon">👤</div>
+          <div class="kpi-number">$34.815</div>
+          <div class="kpi-title">Kişi Başı GSYİH</div>
+          <div class="kpi-desc">2026 yılı nominal kişi başı milli gelir (2025: ~$32.080 USD). Yüksek gelirli ekonomi sınıfında.</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon">📈</div>
+          <div class="kpi-number">%2.1 - 2.3</div>
+          <div class="kpi-title">Reel Büyüme Oranı</div>
+          <div class="kpi-desc">2025'te %1.9 büyüyen ekonomi, AB fonları ve turizm desteğiyle 2026'da %2.2 civarında seyretmektedir.</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon">💶</div>
+          <div class="kpi-number">920 € / ay</div>
+          <div class="kpi-title">2026 Asgari Ücret</div>
+          <div class="kpi-desc">Yılda 14 maaş ödenir (12 aylık ortalaması ~1.073 €). Madeira'da 980 €, Azorlar'da 966 €.</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon">👷</div>
+          <div class="kpi-number">%5.7</div>
+          <div class="kpi-title">İşsizlik Oranı</div>
+          <div class="kpi-desc">Hizmetler ve bilişim sektörlerindeki istihdam artışıyla son yılların en düşük seviyelerinden biri.</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon">📉</div>
+          <div class="kpi-number">%86.5 - 89.2</div>
+          <div class="kpi-title">Kamu Borcu / GSYİH</div>
+          <div class="kpi-desc">2025'te %89.2'ye gerileyen borç oranı, bütçe fazlası (~%0.7) sayesinde hızla azalmaktadır.</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon">🛒</div>
+          <div class="kpi-number">%2.2 - 3.2</div>
+          <div class="kpi-title">Yıllık Enflasyon</div>
+          <div class="kpi-desc">2025 yılında %2.2 seviyesinde dengelenen fiyat artışı Avro Bölgesi hedef bandına yakındır.</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon">⚡</div>
+          <div class="kpi-number">%65+</div>
+          <div class="kpi-title">Yenilenebilir Enerji</div>
+          <div class="kpi-desc">Portekiz elektrik üretiminin üçte ikisinden fazlasını rüzgar, güneş ve hidroelektrikten sağlar.</div>
+        </div>
+      </div>
+
+      <!-- Yıllara Göre Makroekonomik Karşılaştırma Tablosu -->
+      <div class="data-panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 0.5rem;">
+          <h3 style="font-family: 'Cinzel', serif; font-size: 1.4rem; color: #fff;">Makroekonomik Göstergeler Karşılaştırması (2024 – 2026)</h3>
+          <span style="font-size: 0.84rem; color: var(--pt-gold); background: rgba(255,196,0,0.1); padding: 4px 10px; border-radius: 4px;">Kaynak: IMF, Dünya Bankası, Eurostat</span>
+        </div>
+
+        <div class="econ-table-wrap">
+          <table class="econ-table">
+            <thead>
+              <tr>
+                <th>Ekonomik Gösterge</th>
+                <th>2024 (Gerçekleşen)</th>
+                <th>2025 (Gerçekleşen)</th>
+                <th>2026 (Güncel / Tahmin)</th>
+                <th>Değerlendirme</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Nominal GSYİH (GSYİH / GSMH)</strong></td>
+                <td>~$308 Milyar USD</td>
+                <td>~$347 Milyar USD</td>
+                <td><strong>~$375 Milyar USD</strong></td>
+                <td class="trend-up">▲ İstikrarlı Genişleme</td>
+              </tr>
+              <tr>
+                <td><strong>Kişi Başına Düşen Milli Gelir</strong></td>
+                <td>~$29.300 USD</td>
+                <td>~$32.080 USD</td>
+                <td><strong>~$34.815 USD</strong></td>
+                <td class="trend-up">▲ Gelir Artışı</td>
+              </tr>
+              <tr>
+                <td><strong>Reel GSYİH Büyümesi</strong></td>
+                <td>%1.9</td>
+                <td>%1.9</td>
+                <td><strong>%2.1 – %2.3</strong></td>
+                <td class="trend-up">▲ AB Ortalaması Üstü</td>
+              </tr>
+              <tr>
+                <td><strong>Yıllık Enflasyon (HICP)</strong></td>
+                <td>%2.7</td>
+                <td>%2.2</td>
+                <td><strong>~%2.3 – %3.2</strong></td>
+                <td class="trend-down-good">● Kontrollü Seyir</td>
+              </tr>
+              <tr>
+                <td><strong>İşsizlik Oranı</strong></td>
+                <td>%6.4</td>
+                <td>%5.8</td>
+                <td><strong>%5.6 – %5.8</strong></td>
+                <td class="trend-down-good">▼ İstihdam Artışı</td>
+              </tr>
+              <tr>
+                <td><strong>Asgari Ücret (Anakara Brüt)</strong></td>
+                <td>820 € (14 maaş)</td>
+                <td>870 € (14 maaş)</td>
+                <td><strong>920 € (14 maaş)</strong></td>
+                <td class="trend-up">▲ +%5.7 Yıllık Zam</td>
+              </tr>
+              <tr>
+                <td><strong>Kamu Borcu / GSYİH</strong></td>
+                <td>%94.9</td>
+                <td>%89.2</td>
+                <td><strong>~%86.5 (Hedef)</strong></td>
+                <td class="trend-down-good">▼ Güçlü Borç Azaltımı</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 2: GSMH SEKTÖREL DAĞILIMI VE STRATEJİK SEKTÖRLER -->
+    <section id="sektorel-yapi" style="margin-bottom: 3.5rem;">
+      <div style="text-align: center; margin-bottom: 2.2rem;">
+        <span style="color: var(--pt-gold); font-weight: 700; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px;">Milli Gelirin Kaynakları</span>
+        <h2 style="font-family: 'Cinzel', serif; font-size: 2.2rem; color: #fff; margin-top: 0.4rem;">GSYİH'nin Sektörel Dağılımı &amp; Stratejik Güçler</h2>
+      </div>
+
+      <!-- Sektörel Dağılım Bar Grafiği -->
+      <div class="data-panel" style="margin-bottom: 2.5rem;">
+        <h3 style="font-family: 'Cinzel', serif; font-size: 1.35rem; color: #fff; margin-bottom: 1.4rem;">Ekonomik Sektörlerin GSYİH Payı (Eurostat / Dünya Bankası)</h3>
+
+        <div class="bar-row">
+          <div class="bar-label">🛎️ Hizmetler &amp; Turizm</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 75%;"></div></div>
+          <div class="bar-value">~%74.5</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">🏭 Sanayi &amp; İnşaat</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 22%;"></div></div>
+          <div class="bar-value">~%21.0</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">🌾 Tarım, Orman &amp; Balık</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 6%;"></div></div>
+          <div class="bar-value">~%1.8</div>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-dim); margin-top: 1rem;">
+          * Hizmetler sektörü tek başına ülke ekonomisinin dörtte üçünü oluşturur (turizm, ticaret, lojistik, bankacılık ve bilişim). Sanayi içerisinde otomotiv, tekstil, ayakkabı, kağıt/selüloz ve yenilenebilir enerji ekipmanları öne çıkar.
+        </p>
+      </div>
+
+      <!-- Stratejik Sektör Kartları (Görselli) -->
+      <div class="sectors-grid">
+        <article class="sector-card">
+          <div class="sector-img-wrap">
+            <img src="assets/images/cork-oak-alentejo.jpg" alt="Alentejo Mantar Meşesi Ormanı" class="sector-img culture-img">
+            <span class="sector-tag">🏆 Dünya 1.'si</span>
+          </div>
+          <div class="sector-body">
+            <h3>Mantar Meşesi (Cortiça) Endüstrisi</h3>
+            <p>
+              Portekiz, Alentejo bölgesindeki <em>Montado</em> ormanları sayesinde <strong>dünyadaki doğal mantar üretiminin yaklaşık %50'sini</strong> tek başına gerçekleştirir. Şarap mantarlarının yanı sıra ayakkabı tabanı, ses/ısı yalıtımı ve havacılık bileşenlerinde yüksek katma değerli ihracat kalemidir.
+            </p>
+          </div>
+        </article>
+
+        <article class="sector-card">
+          <div class="sector-img-wrap">
+            <img src="assets/images/porto-de-lisboa.jpg" alt="Lizbon Limanı ve Deniz Ticareti" class="sector-img culture-img">
+            <span class="sector-tag">🚢 Lojistik Üssü</span>
+          </div>
+          <div class="sector-body">
+            <h3>Deniz Ticareti, Limanlar &amp; Otomotiv</h3>
+            <p>
+              Atlantik ile Avrupa'nın kesişimindeki <strong>Sines, Lizbon ve Leixões</strong> limanları kıtalararası konteyner taşımacılığının kilit noktalarıdır. Üretim tarafında ise Palmela'daki dev <em>Volkswagen Autoeuropa</em> tesisi ülkenin 1 numaralı mal ihracatı olan motorlu taşıtların merkezidir.
+            </p>
+          </div>
+        </article>
+
+        <article class="sector-card">
+          <div class="sector-img-wrap">
+            <img src="assets/images/parque-das-nacoes.jpg" alt="Lizbon Parque das Nações Teknoloji Merkezi" class="sector-img culture-img">
+            <span class="sector-tag">💻 Dijital Merkez</span>
+          </div>
+          <div class="sector-body">
+            <h3>Teknoloji, Startuplar &amp; Web Summit</h3>
+            <p>
+              Lizbon, 2016'dan bu yana dünyanın en büyük teknoloji buluşması <strong>Web Summit</strong>'e ev sahipliği yapmaktadır. Farfetch, OutSystems ve Feedzai gibi unicorn teknoloji şirketleri, dijital göçebe vizesi ve nitelikli mühendis iş gücü ülkeyi Avrupa'nın yeni yazılım üssüne dönüştürmüştür.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 3: İTHALAT VE İHRACAT ÜRÜNLERİ & TİCARET ORTAKLARI -->
+    <section id="ithalat-ihracat" style="margin-bottom: 3.5rem;">
+      <div style="text-align: center; margin-bottom: 2rem;">
+        <span style="color: var(--pt-gold); font-weight: 700; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px;">Dış Ticaret Dengesi (2024 – 2025 Verileri)</span>
+        <h2 style="font-family: 'Cinzel', serif; font-size: 2.2rem; color: #fff; margin-top: 0.4rem;">İhracat ve İthalat Ürünleri</h2>
+        <p style="color: var(--text-muted); max-width: 740px; margin: 0.6rem auto 0;">
+          Portekiz 2025 yılında ~89.4 Milyar USD mal ihracatı ve ~125.9 Milyar USD mal ithalatı gerçekleştirmiştir. Mal ticaretindeki açık, ~65 Milyar USD'ye ulaşan güçlü <strong>hizmet ihracatı (turizm &amp; bilişim)</strong> ile dengelenmektedir.
+        </p>
+      </div>
+
+      <!-- İnteraktif İhracat / İthalat Sekmeleri -->
+      <div class="trade-tabs">
+        <button class="trade-tab-btn active" data-tab="ihracat-panel">📤 İhracat Ürünleri &amp; Pazarları (~$89.4 Mrd)</button>
+        <button class="trade-tab-btn" data-tab="ithalat-panel">📥 İthalat Ürünleri &amp; Kaynakları (~$125.9 Mrd)</button>
+      </div>
+
+      <!-- SEKME 1: İHRACAT -->
+      <div class="trade-panel active" id="ihracat-panel">
+        <div class="trade-split-grid">
+          <div class="data-panel" style="margin-bottom: 0;">
+            <h3 style="font-family: 'Cinzel', serif; font-size: 1.3rem; color: var(--pt-gold); margin-bottom: 1.2rem;">🚢 En Çok İhraç Edilen Ürünler</h3>
+            <ul class="product-list">
+              <li>
+                <div>
+                  <span class="product-name">1. Motorlu Taşıtlar &amp; Binek Otomobiller</span>
+                  <span class="product-sub">Volkswagen Autoeuropa üretimi SUV/MPV ve ticari araçlar</span>
+                </div>
+                <span class="product-share">~%6.0</span>
+              </li>
+              <li>
+                <div>
+                  <span class="product-name">2. Rafine Petrol &amp; Yakıt Ürünleri</span>
+                  <span class="product-sub">Sines rafinerisinden Atlantik ve Avrupa pazarlarına işlenmiş yakıt</span>
+                </div>
+                <span class="product-share">~%4.2</span>
+              </li>
+              <li>
+                <div>
+                  <span class="product-name">3. İlaç ve Eczacılık Ürünleri</span>
+                  <span class="product-sub">Biyoteknoloji, paketlenmiş antibiyotikler ve medikal kimyasallar</span>
+                </div>
+                <span class="product-share">~%4.0</span>
+              </li>
+              <li>
+                <div>
+                  <span class="product-name">4. Otomotiv Parça ve Aksesuarları</span>
+                  <span class="product-sub">Elektrik kablo demetleri, kauçuk lastikler ve kalıp sanayi</span>
+                </div>
+                <span class="product-share">~%3.9</span>
+              </li>
+              <li>
+                <div>
+                  <span class="product-name">5. Ayakkabı, Tekstil, Kağıt &amp; Mantar/Şarap</span>
+                  <span class="product-sub">Kuzey Portekiz deri ayakkabıları, selüloz, Porto şarabı ve mantar tıpalar</span>
+                </div>
+                <span class="product-share">Stratejik</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="data-panel" style="margin-bottom: 0;">
+            <h3 style="font-family: 'Cinzel', serif; font-size: 1.3rem; color: var(--pt-gold); margin-bottom: 1.2rem;">🌍 Başlıca İhracat Ortakları</h3>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+              Portekiz ihracatının %70'inden fazlası Avrupa Birliği ülkelerine, dörtte birinden fazlası ise komşusu İspanya'ya yapılmaktadır:
+            </p>
+
+            <div class="bar-row">
+              <div class="bar-label">🇪🇸 İspanya</div>
+              <div class="bar-track"><div class="bar-fill" style="width: 88%;"></div></div>
+              <div class="bar-value">%26.5</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">🇩🇪 Almanya</div>
+              <div class="bar-track"><div class="bar-fill" style="width: 52%;"></div></div>
+              <div class="bar-value">%13.9</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">🇫🇷 Fransa</div>
+              <div class="bar-track"><div class="bar-fill" style="width: 47%;"></div></div>
+              <div class="bar-value">%12.5</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">🇺🇸 ABD</div>
+              <div class="bar-track"><div class="bar-fill" style="width: 26%;"></div></div>
+              <div class="bar-value">%6.4</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">🇬🇧 Birleşik Krallık</div>
+              <div class="bar-track"><div class="bar-fill" style="width: 21%;"></div></div>
+              <div class="bar-value">%4.8</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">🇮🇹 İtalya &amp; Angola</div>
+              <div class="bar-track"><div class="bar-fill" style="width: 18%;"></div></div>
+              <div class="bar-value">%4.2+</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEKME 2: İTHALAT -->
+      <div class="trade-panel" id="ithalat-panel">
+        <div class="trade-split-grid">
+          <div class="data-panel" style="margin-bottom: 0;">
+            <h3 style="font-family: 'Cinzel', serif; font-size: 1.3rem; color: #ff8a80; margin-bottom: 1.2rem;">📦 En Çok İthal Edilen Ürünler</h3>
+            <ul class="product-list">
+              <li>
+                <div>
+                  <span class="product-name">1. Binek Otomobiller ve Kara Taşıtları</span>
+                  <span class="product-sub">İç pazar tüketimi için ithal edilen elektrikli ve hibrit araçlar</span>
+                </div>
+                <span class="product-share">~%7.0</span>
+              </li>
+              <li>
+                <div>
+                  <span class="product-name">2. Ham Petrol ve Doğal Gaz (LNG)</span>
+                  <span class="product-sub">Rafineriler ve sanayi için ithal edilen enerji hammaddeleri</span>
+                </div>
+                <span class="product-share">~%3.6</span>
+              </li>
+              <li>
+                <div>
+                  <span class="product-name">3. Otomotiv Parça ve Şasi Bileşenleri</span>
+                  <span class="product-sub">Ülke içindeki araç montaj fabrikalarına gelen ara mallar</span>
+                </div>
+                <span class="product-share">~%3.2</span>
+              </li>
+              <li>
+                <div>
+                  <span class="product-name">4. İlaç ve Medikal Teknolojiler</span>
+                  <span class="product-sub">Sağlık sistemi ve eczaneler için ithal edilen özel ilaçlar</span>
+                </div>
+                <span class="product-share">~%2.6</span>
+              </li>
+              <li>
+                <div>
+                  <span class="product-name">5. Elektronik, Telekom &amp; Sanayi Makineleri</span>
+                  <span class="product-sub">Yayın ekipmanları, veri merkezi donanımları ve üretim robotları</span>
+                </div>
+                <span class="product-share">Yüksek Pay</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="data-panel" style="margin-bottom: 0;">
+            <h3 style="font-family: 'Cinzel', serif; font-size: 1.3rem; color: #ff8a80; margin-bottom: 1.2rem;">🌐 Başlıca İthalat Kaynakları</h3>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+              Portekiz ithalatının yaklaşık üçte biri İber komşusu İspanya'dan gelirken, Asya'dan en büyük tedarikçi Çin'dir:
+            </p>
+
+            <div class="bar-row">
+              <div class="bar-label">🇪🇸 İspanya</div>
+              <div class="bar-track"><div class="bar-fill import-bar" style="width: 92%;"></div></div>
+              <div class="bar-value">%32.8</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">🇩🇪 Almanya</div>
+              <div class="bar-track"><div class="bar-fill import-bar" style="width: 45%;"></div></div>
+              <div class="bar-value">%11.9</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">🇫🇷 Fransa</div>
+              <div class="bar-track"><div class="bar-fill import-bar" style="width: 30%;"></div></div>
+              <div class="bar-value">%7.3</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">🇳🇱 Hollanda</div>
+              <div class="bar-track"><div class="bar-fill import-bar" style="width: 25%;"></div></div>
+              <div class="bar-value">%6.0</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">🇨🇳 Çin</div>
+              <div class="bar-track"><div class="bar-fill import-bar" style="width: 22%;"></div></div>
+              <div class="bar-value">%5.3</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">🇮🇹 İtalya</div>
+              <div class="bar-track"><div class="bar-fill import-bar" style="width: 20%;"></div></div>
+              <div class="bar-value">%5.0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 4: TÜRKİYE - PORTEKİZ TİCARETİ VE MAAŞ/ESKÜDO HESAPLAYICI -->
+    <section id="turkiye-ticaret" class="dual-econ-grid">
+
+      <!-- KART 1: TÜRKİYE - PORTEKİZ EKONOMİK İLİŞKİLERİ -->
+      <div class="econ-box">
+        <span style="color: var(--pt-gold); font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">İkili Dış Ticaret (DEİK &amp; T.C. Ticaret Bakanlığı)</span>
+        <h3 style="margin-top: 0.4rem;">🇹🇷 Türkiye – Portekiz Ekonomik İlişkileri</h3>
+        <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.65; margin-bottom: 1.2rem;">
+          İki ülke arasındaki ticaret hacmi son yıllarda hızla artarak yaklaşık <strong>3.7 Milyar ABD Doları</strong> seviyesine ulaşmıştır. Orta vadeli resmi hedef ise <strong>5 Milyar Dolar</strong>dır.
+        </p>
+
+        <div style="background: rgba(4, 106, 56, 0.14); border-left: 3px solid var(--pt-green-light); padding: 0.9rem 1rem; border-radius: 0 8px 8px 0; margin-bottom: 0.9rem; font-size: 0.88rem; color: var(--text-main);">
+          <strong>📤 Türkiye'nin Portekiz'e Başlıca İhracatı:</strong><br>
+          Motorlu kara taşıtları ve otomotiv yan sanayi parçaları, demir-çelik ürünleri, pamuk ipliği ve tekstil, beyaz eşya (buzdolabı/dondurucu).
+        </div>
+
+        <div style="background: rgba(218, 41, 28, 0.14); border-left: 3px solid var(--pt-red-light); padding: 0.9rem 1rem; border-radius: 0 8px 8px 0; margin-bottom: 0.9rem; font-size: 0.88rem; color: var(--text-main);">
+          <strong>📥 Portekiz'den Başlıca İthalatımız:</strong><br>
+          Kağıt ve karton, kimyasal odun hamuru (selüloz), elektrik devre/dağıtım cihazları ve özel sanayi makineleri.
+        </div>
+
+        <div style="font-size: 0.86rem; color: var(--text-dim); line-height: 1.55;">
+          ⚓ <strong>Karşılıklı Yatırımlar:</strong> Türk şirketleri Portekiz'de liman işletmeciliği (Lizbon &amp; Leixões), madencilik ve turizm yatırımları yürütürken; Portekiz firmaları Türkiye'de yenilenebilir enerji (rüzgar santralleri), bilişim ve perakende alanında faaliyet göstermektedir.
+        </div>
+      </div>
+
+      <!-- KART 2: İNTERAKTİF MAAŞ & EURO-ESKÜDO DÖNÜŞTÜRÜCÜ -->
+      <div class="econ-box" style="border-color: rgba(255, 196, 0, 0.4);">
+        <span style="color: var(--pt-gold); font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">İnteraktif Ekonomi Aracı</span>
+        <h3 style="margin-top: 0.4rem;">💶 14 Maaş Sistemi &amp; Esküdo Hesaplayıcı</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 1.2rem;">
+          Portekiz'de maaşlar yılda <strong>14 ay</strong> (12 aylık maaş + yaz tatili ve Noel ikramiyesi) üzerinden ödenir. Aylık brüt maaşınızı girerek yıllık toplamını, 12 aylık karşılığını ve tarihi Esküdo değerini görün:
+        </p>
+
+        <div class="calc-input-group">
+          <label for="salary-input">Aylık Brüt Maaş (Euro - €) — Varsayılan: 2026 Asgari Ücret (920 €)</label>
+          <input type="number" id="salary-input" class="calc-input" value="920" min="1" step="10">
+        </div>
+
+        <div class="calc-result" id="salary-result">
+          <!-- JS tarafından doldurulacak -->
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ALT BİLGİ (FOOTER) -->
+  <footer class="main-footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <img src="assets/images/flag-of-portugal.svg" alt="Portekiz Bayrağı" class="logo-flag-icon">
+        <span class="logo-text" style="font-size: 1.1rem;">PORTUGAL</span>
+      </div>
+      <p class="footer-text">
+        © 2026 Portekiz Tanıtım Portalı. Hafta 6: Ekonomi ve Dış Ticaret.
+      </p>
+      <ul class="footer-quick-links">
+        <li><a href="index.html">Ana Sayfa</a></li>
+        <li><a href="cografya.html">Coğrafya</a></li>
+        <li><a href="tarih.html">Tarih</a></li>
+        <li><a href="kultur.html">Kültür</a></li>
+        <li><a href="turizm.html">Turizm</a></li>
+        <li><a href="mutfak.html">Mutfak</a></li>
+        <li><a href="ekonomi.html">Ekonomi</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Genel JS -->
+  <script src="js/main.js"></script>
+
+  <!-- Ekonomi Sayfası Etkileşim Scripti -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. İhracat / İthalat Sekme Geçişi
+      const tabBtns = document.querySelectorAll('.trade-tab-btn');
+      const panels = document.querySelectorAll('.trade-panel');
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          tabBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const targetId = btn.dataset.tab;
+          panels.forEach(p => {
+            p.classList.toggle('active', p.id === targetId);
+          });
+        });
+      });
+
+      // 2. 14 Maaş & Esküdo Hesaplayıcı (Sabit Kur: 1 EUR = 200.482 PTE)
+      const salaryInput = document.getElementById('salary-input');
+      const salaryResult = document.getElementById('salary-result');
+
+      function updateSalaryCalc() {
+        const monthly = Math.max(0, parseFloat(salaryInput.value) || 0);
+        const annual = monthly * 14;
+        const normalized12 = annual / 12;
+        const escudoEq = monthly * 200.482;
+
+        salaryResult.innerHTML = `
+          <div>📅 <strong>Yıllık Toplam Gelir (14 Maaş):</strong> <span style="color: #FFE082; font-weight: 800;">${annual.toLocaleString('tr-TR', { maximumFractionDigits: 0 })} €</span></div>
+          <div>📊 <strong>12 Aylık Normalize Aylık Karşılığı:</strong> <span style="color: #FFE082; font-weight: 800;">${normalized12.toLocaleString('tr-TR', { maximumFractionDigits: 2 })} € / ay</span></div>
+          <div>🪙 <strong>2002 Öncesi Esküdo Karşılığı (1 € = 200.482 PTE):</strong> <span style="color: #FFE082; font-weight: 800;">${escudoEq.toLocaleString('tr-TR', { maximumFractionDigits: 0 })} PTE</span></div>
+        `;
+      }
+
+      salaryInput.addEventListener('input', updateSalaryCalc);
+      updateSalaryCalc();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portekiz Mutfağı | Geleneksel Lezzetler, Tarifler ve Görseller (Hafta 5)</title>
+
+  <!-- Favicon: Portekiz Bayrağı -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/flag-of-portugal.svg">
+
+  <!-- CSS Dosyası -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* ===================================================================
+       MUTFAK SAYFASI ÖZEL STİLLERİ
+       =================================================================== */
+    .kitchen-hero {
+      background: linear-gradient(135deg, rgba(4, 106, 56, 0.45) 0%, rgba(255, 196, 0, 0.22) 50%, rgba(218, 41, 28, 0.45) 100%),
+                  url('assets/images/pastel-de-nata.jpg') center/cover no-repeat;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 4.5rem 2rem;
+      text-align: center;
+      margin-bottom: 3.5rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), var(--shadow-glow);
+    }
+    .kitchen-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(7, 14, 10, 0.70) 0%, rgba(7, 14, 10, 0.92) 100%);
+      pointer-events: none;
+    }
+    .kitchen-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .week-badge {
+      display: inline-block;
+      background: rgba(255, 196, 0, 0.15);
+      border: 1px solid var(--pt-gold);
+      color: var(--pt-gold);
+      padding: 6px 18px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 1.2rem;
+      text-transform: uppercase;
+    }
+    .kitchen-hero-title {
+      font-family: 'Cinzel', serif;
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+    }
+    .kitchen-hero-desc {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    /* KPI Kartları */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3.5rem;
+    }
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.8rem 1.4rem;
+      text-align: center;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--pt-gold);
+      box-shadow: 0 12px 30px rgba(255, 196, 0, 0.15);
+    }
+    .kpi-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--pt-green), var(--pt-gold), var(--pt-red));
+    }
+    .kpi-icon {
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+    }
+    .kpi-number {
+      font-family: 'Cinzel', serif;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--pt-gold);
+      margin-bottom: 0.4rem;
+    }
+    .kpi-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.4rem;
+    }
+    .kpi-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Kategori Filtre Butonları */
+    .food-filter-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 2.5rem;
+    }
+    .food-filter-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.6rem 1.25rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .food-filter-btn:hover,
+    .food-filter-btn.active {
+      background: var(--pt-gold);
+      color: #000;
+      border-color: var(--pt-gold);
+      box-shadow: 0 4px 15px rgba(255, 196, 0, 0.3);
+    }
+
+    /* Lezzet Kartları Grid */
+    .dishes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+    .dish-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+    .dish-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--pt-gold);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+    }
+    .dish-img-wrap {
+      position: relative;
+      height: 230px;
+      overflow: hidden;
+      background: #0d1a12;
+    }
+    .dish-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .dish-card:hover .dish-img {
+      transform: scale(1.07);
+    }
+    .dish-tag {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: rgba(7, 14, 10, 0.88);
+      color: var(--pt-gold);
+      border: 1px solid var(--pt-gold);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .dish-body {
+      padding: 1.6rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .dish-region {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--pt-green-light);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.35rem;
+    }
+    .dish-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.4rem;
+      color: #fff;
+      margin-bottom: 0.7rem;
+    }
+    .dish-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 1.1rem;
+      flex: 1;
+    }
+    .dish-meta {
+      list-style: none;
+      padding: 0.9rem 0 0;
+      margin: 0 0 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .dish-meta li {
+      font-size: 0.84rem;
+      color: var(--text-dim);
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .dish-meta li strong {
+      color: var(--text-main);
+    }
+    .recipe-jump-btn {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      background: rgba(255, 196, 0, 0.12);
+      border: 1px solid var(--pt-gold);
+      color: var(--pt-gold);
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+    .recipe-jump-btn:hover {
+      background: var(--pt-gold);
+      color: #000;
+    }
+
+    /* Tarif Kartları (Tam Tarif Defteri) */
+    .recipes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+    @media (max-width: 600px) {
+      .recipes-grid {
+        grid-template-columns: 1fr;
+      }
+      .kitchen-hero-title {
+        font-size: 2rem;
+      }
+    }
+    .recipe-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      position: relative;
+      transition: var(--transition);
+    }
+    .recipe-card.highlighted {
+      border-color: var(--pt-gold);
+      box-shadow: 0 0 30px rgba(255, 196, 0, 0.25);
+    }
+    .recipe-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      padding-bottom: 1.1rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      flex-wrap: wrap;
+    }
+    .recipe-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.45rem;
+      color: var(--pt-gold);
+      margin-bottom: 0.3rem;
+    }
+    .recipe-sub {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+    .recipe-badges {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+    .recipe-badge {
+      background: rgba(4, 106, 56, 0.25);
+      border: 1px solid rgba(13, 138, 77, 0.6);
+      color: #a5d6a7;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .recipe-columns {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 1.5rem;
+    }
+    @media (max-width: 768px) {
+      .recipe-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+    .recipe-box-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .ingredient-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .ingredient-list li {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      padding: 0.4rem 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      cursor: pointer;
+    }
+    .ingredient-list li input[type="checkbox"] {
+      accent-color: var(--pt-gold);
+      cursor: pointer;
+    }
+    .ingredient-list li.checked {
+      text-decoration: line-through;
+      color: var(--text-dim);
+    }
+    .steps-list {
+      padding-left: 1.2rem;
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      line-height: 1.65;
+    }
+    .steps-list li {
+      margin-bottom: 0.65rem;
+    }
+    .steps-list li strong {
+      color: var(--text-main);
+    }
+    .chef-tip {
+      margin-top: 1.2rem;
+      background: rgba(255, 196, 0, 0.08);
+      border-left: 3px solid var(--pt-gold);
+      padding: 0.85rem 1rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.85rem;
+      color: var(--text-main);
+    }
+
+    /* Sofra Kültürü & Sözlük */
+    .culture-tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .tip-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      transition: var(--transition);
+    }
+    .tip-card:hover {
+      border-color: var(--pt-gold);
+      transform: translateY(-4px);
+    }
+    .tip-card h4 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      color: var(--pt-gold);
+      margin-bottom: 0.6rem;
+    }
+    .tip-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ÜST MENÜ (HEADER & NAVBAR) -->
+  <header class="main-header">
+    <div class="nav-container">
+      <a href="index.html" class="logo-area" title="Portekiz Ana Sayfa">
+        <img src="assets/images/flag-of-portugal.svg" alt="Portekiz Bayrağı" class="logo-flag-icon">
+        <span class="logo-text">PORTUGAL</span>
+      </a>
+
+      <!-- 10 Haftalık Menü -->
+      <nav class="nav-menu-wrapper">
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="index.html">Ana Sayfa</a></li>
+          <li class="nav-item"><a href="cografya.html">Coğrafya</a></li>
+          <li class="nav-item"><a href="tarih.html">Tarih</a></li>
+          <li class="nav-item"><a href="kultur.html">Kültür</a></li>
+          <li class="nav-item"><a href="turizm.html">Turizm</a></li>
+          <li class="nav-item active"><a href="mutfak.html">Mutfak</a></li>
+          <li class="nav-item"><a href="ekonomi.html">Ekonomi</a></li>
+          <li class="nav-item"><a href="hafta-7.html">Hafta 7</a></li>
+          <li class="nav-item"><a href="hafta-8.html">Hafta 8</a></li>
+          <li class="nav-item"><a href="hafta-9.html">Hafta 9</a></li>
+          <li class="nav-item"><a href="hafta-10.html">Hafta 10</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ANA İÇERİK ALANI -->
+  <main class="container" style="padding-top: 2rem;">
+
+    <!-- HERO BÖLÜMÜ -->
+    <section class="kitchen-hero">
+      <div class="kitchen-hero-content">
+        <span class="week-badge">🍽️ HAFTA 5 • ATLANTİK VE AKDENİZ'İN BULUŞMASI</span>
+        <h1 class="kitchen-hero-title">Portekiz Mutfağı &amp; Geleneksel Lezzetler</h1>
+        <p class="kitchen-hero-desc">
+          Atlantik Okyanusu'nun taze deniz mahsulleri, Akdeniz'in altın zeytinyağı ve Keşifler Çağı'nın egzotik baharatlarıyla harmanlanan Portekiz mutfağı; dünyaca ünlü <em>Pastel de Nata</em>'dan 365 çeşit <em>Bacalhau</em> tarifine kadar köklü bir gastronomi mirası sunar.
+        </p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+          <a href="#geleneksel-lezzetler" class="btn btn-primary" style="background: var(--pt-gold); color: #000; font-weight: 700; padding: 12px 24px; border-radius: 8px; text-decoration: none;">🍲 Geleneksel Lezzetler</a>
+          <a href="#tarif-defteri" class="btn btn-secondary" style="background: rgba(255,255,255,0.1); border: 1px solid var(--border-color); color: #fff; padding: 12px 24px; border-radius: 8px; text-decoration: none;">📖 Adım Adım Tarifler</a>
+          <a href="#sofra-kulturu" class="btn btn-secondary" style="background: rgba(255,255,255,0.1); border: 1px solid var(--border-color); color: #fff; padding: 12px 24px; border-radius: 8px; text-decoration: none;">🍷 Sofra Kültürü &amp; Sözlük</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- GASTRONOMİ ÖZET KARTLARI -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-icon">🐟</div>
+        <div class="kpi-number">365+</div>
+        <div class="kpi-title">Bacalhau Tarifi</div>
+        <div class="kpi-desc">Portekizliler "yılın her günü için ayrı bir morina balığı tarifimiz vardır" der.</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-icon">🥐</div>
+        <div class="kpi-number">1837</div>
+        <div class="kpi-title">Pastel de Nata</div>
+        <div class="kpi-desc">Jerónimos Manastırı rahiplerinin gizli reçetesiyle doğan dünyaca ünlü muhallebili tart.</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-icon">🌊</div>
+        <div class="kpi-number">1. Sıra</div>
+        <div class="kpi-title">Deniz Ürünü Tüketimi</div>
+        <div class="kpi-desc">Avrupa Birliği'nde kişi başına en çok balık ve deniz mahsulü tüketen ülkedir (~57 kg/yıl).</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-icon">🍷</div>
+        <div class="kpi-number">250+</div>
+        <div class="kpi-title">Yerel Üzüm Çeşidi</div>
+        <div class="kpi-desc">Douro Vadisi'nin Porto Şarabı ve kuzeyin genç Vinho Verde şarapları UNESCO mirasıdır.</div>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 1: GELENEKSEL LEZZETLER VE GÖRSELLERİ -->
+    <section id="geleneksel-lezzetler" style="margin-bottom: 4rem;">
+      <div style="text-align: center; margin-bottom: 2rem;">
+        <span style="color: var(--pt-gold); font-weight: 700; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px;">Görsellerle Mutfak Rehberi</span>
+        <h2 style="font-family: 'Cinzel', serif; font-size: 2.2rem; color: #fff; margin-top: 0.4rem;">Ülkeye Ait Geleneksel Lezzetler</h2>
+        <p style="color: var(--text-muted); max-width: 720px; margin: 0.6rem auto 0;">
+          Kuzeyden güneye Portekiz sofralarının vazgeçilmez ana yemekleri, sokak lezzetleri, tatlıları ve yöresel içecekleri (Görselleri büyütmek için tıklayabilirsiniz):
+        </p>
+      </div>
+
+      <!-- Kategori Filtreleri -->
+      <div class="food-filter-bar">
+        <button class="food-filter-btn active" data-filter="all">🍽️ Tümü (10)</button>
+        <button class="food-filter-btn" data-filter="deniz">🐟 Deniz Ürünleri</button>
+        <button class="food-filter-btn" data-filter="et-corba">🍲 Çorba &amp; Et Yemekleri</button>
+        <button class="food-filter-btn" data-filter="tatli">🥐 Tatlı &amp; Pastane</button>
+        <button class="food-filter-btn" data-filter="icecek">🍷 İçecek &amp; Şarap</button>
+      </div>
+
+      <div class="dishes-grid">
+
+        <!-- 1. Pastel de Nata -->
+        <article class="dish-card" data-category="tatli">
+          <div class="dish-img-wrap">
+            <img src="assets/images/pastel-de-nata.jpg" alt="Pastel de Nata - Portekiz Muhallebili Tartı" class="dish-img culture-img">
+            <span class="dish-tag">🥐 İkonik Tatlı</span>
+          </div>
+          <div class="dish-body">
+            <div class="dish-region">BELÉM • LİZBON</div>
+            <h3 class="dish-title">Pastel de Nata (Pastéis de Belém)</h3>
+            <p class="dish-desc">
+              Çıtır katmanlı milföy hamurunun içinde vanilya, limon kabuğu ve tarçın aromalı ipeksi yumurta muhallebisi bulunan efsanevi tart. 400°C'lik yüksek fırınlarda pişirildiğinde üstü karamelize benekler alır.
+            </p>
+            <ul class="dish-meta">
+              <li>📍 <strong>Köken:</strong> 1837, Santa Maria de Belém Manastırı</li>
+              <li>⏱️ <strong>Servis:</strong> Fırından ılık, üstüne tarçın ve pudra şekeriyle</li>
+              <li>☕ <strong>Eşlikçi:</strong> Geleneksel Portekiz espressosu (Bica)</li>
+            </ul>
+            <a href="#tarif-pastel-de-nata" class="recipe-jump-btn" data-recipe="tarif-pastel-de-nata">📖 Ev Yapımı Tarifi Gör</a>
+          </div>
+        </article>
+
+        <!-- 2. Bacalhau à Brás -->
+        <article class="dish-card" data-category="deniz">
+          <div class="dish-img-wrap">
+            <img src="assets/images/bacalhau-a-bras.jpg" alt="Bacalhau à Brás - Tuzlu Morina Yemeği" class="dish-img culture-img">
+            <span class="dish-tag">🐟 Ulusal Yemek</span>
+          </div>
+          <div class="dish-body">
+            <div class="dish-region">BAIRRO ALTO • LİZBON</div>
+            <h3 class="dish-title">Bacalhau à Brás</h3>
+            <p class="dish-desc">
+              Portekiz mutfağının "sadık dostu" (Fiel Amigo) olarak bilinen kurutulmuş tuzlu morina balığının en sevilen hali. Didiklenmiş morina, karamelize soğan, çıtır kibrit patates (batata palha) ve kremamsı çırpılmış yumurta ile harmanlanır.
+            </p>
+            <ul class="dish-meta">
+              <li>🫒 <strong>Süsleme:</strong> Siyah zeytin ve taze doğranmış maydanoz</li>
+              <li>📜 <strong>Tarihçe:</strong> 19. yy'da Lizbonlu meyhaneci Brás tarafından yaratıldı</li>
+              <li>💡 <strong>Püf Noktası:</strong> Tuzlu balık 24-48 saat soğuk suda bekletilir</li>
+            </ul>
+            <a href="#tarif-bacalhau" class="recipe-jump-btn" data-recipe="tarif-bacalhau">📖 Ev Yapımı Tarifi Gör</a>
+          </div>
+        </article>
+
+        <!-- 3. Caldo Verde -->
+        <article class="dish-card" data-category="et-corba">
+          <div class="dish-img-wrap">
+            <img src="assets/images/caldo-verde.jpg" alt="Caldo Verde - Portekiz Yeşil Çorbası" class="dish-img culture-img">
+            <span class="dish-tag">🥣 Ulusal Çorba</span>
+          </div>
+          <div class="dish-body">
+            <div class="dish-region">MİNHO BÖLGESİ • KUZEY</div>
+            <h3 class="dish-title">Caldo Verde (Yeşil Çorba)</h3>
+            <p class="dish-desc">
+              Portekiz'in "7 Harika Lezzeti"nden biri seçilen bu kadifemsi çorba; sarımsaklı patates püresi tabanına saç teli inceliğinde doğranmış koyu yeşil kara lahana (couve-galega) ve füme chouriço dilimleri eklenerek hazırlanır.
+            </p>
+            <ul class="dish-meta">
+              <li>🥖 <strong>Eşlikçi:</strong> Geleneksel mısır unlu köy ekmeği (Broa de Milho)</li>
+              <li>🎉 <strong>Gelenek:</strong> Düğünlerin ve Santo António gecelerinin olmazsa olmazı</li>
+              <li>🫒 <strong>Dokunuş:</strong> Servis anında çiğ sızma zeytinyağı gezdirilir</li>
+            </ul>
+            <a href="#tarif-caldo-verde" class="recipe-jump-btn" data-recipe="tarif-caldo-verde">📖 Ev Yapımı Tarifi Gör</a>
+          </div>
+        </article>
+
+        <!-- 4. Francesinha -->
+        <article class="dish-card" data-category="et-corba">
+          <div class="dish-img-wrap">
+            <img src="assets/images/francesinha.jpg" alt="Francesinha - Porto Özel Sandviçi" class="dish-img culture-img">
+            <span class="dish-tag">🥪 Porto Klasiği</span>
+          </div>
+          <div class="dish-body">
+            <div class="dish-region">PORTO • KUZEY</div>
+            <h3 class="dish-title">Francesinha</h3>
+            <p class="dish-desc">
+              1950'lerde Fransız "Croque-Monsieur" sandviçinden esinlenilerek Porto'da doğan dev lezzet. Kızarmış kalın ekmek dilimleri arasında biftek, sosis ve jambon; üzerinde erimiş kaşar peyniri, sahanda yumurta ve gizli baharatlı domates sosu yer alır.
+            </p>
+            <ul class="dish-meta">
+              <li>🍟 <strong>Yanında:</strong> Sosu banmak için bol çıtır patates kızartması</li>
+              <li>🌶️ <strong>Sosun Sırrı:</strong> Domates, et suyu, piri-piri acısı ve Porto aroması</li>
+              <li>🍽️ <strong>Porsiyon:</strong> Oldukça doyurucu bir akşam yemeği klasiği</li>
+            </ul>
+            <a href="#tarif-francesinha" class="recipe-jump-btn" data-recipe="tarif-francesinha">📖 Ev Yapımı Tarifi Gör</a>
+          </div>
+        </article>
+
+        <!-- 5. Sardinhas Assadas -->
+        <article class="dish-card" data-category="deniz">
+          <div class="dish-img-wrap">
+            <img src="assets/images/sardinhas-assadas.jpg" alt="Sardinhas Assadas - Izgara Sardalya" class="dish-img culture-img">
+            <span class="dish-tag">🔥 Sokak &amp; Festival</span>
+          </div>
+          <div class="dish-body">
+            <div class="dish-region">ALFAMA &amp; SETÚBAL</div>
+            <h3 class="dish-title">Sardinhas Assadas (Izgara Sardalya)</h3>
+            <p class="dish-desc">
+              Haziran ayında Lizbon ve Porto sokaklarını duman ve neşeyle dolduran közde sardalya. İri deniz tuzuyla ovulan taze Atlantik sardalyaları kömür ateşinde ızgaralanır ve yağını çekmesi için köy ekmeğinin (pão) üzerine konarak yenir.
+            </p>
+            <ul class="dish-meta">
+              <li>🫑 <strong>Garnitür:</strong> Közlenmiş kırmızı-yeşil biber salatası &amp; haşlanmış patates</li>
+              <li>🗓️ <strong>En İyi Sezon:</strong> Mayıs – Eylül (balığın en yağlı dönemi)</li>
+              <li>🍋 <strong>Servis:</strong> Zeytinyağı ve taze limon sıkarak</li>
+            </ul>
+            <a href="#tarif-sardinhas" class="recipe-jump-btn" data-recipe="tarif-sardinhas">📖 Ev Yapımı Tarifi Gör</a>
+          </div>
+        </article>
+
+        <!-- 6. Cataplana de Marisco -->
+        <article class="dish-card" data-category="deniz">
+          <div class="dish-img-wrap">
+            <img src="assets/images/cataplana-marisco.jpg" alt="Cataplana de Marisco - Bakır Tencerede Deniz Mahsulleri" class="dish-img culture-img">
+            <span class="dish-tag">🥘 Algarve Mirası</span>
+          </div>
+          <div class="dish-body">
+            <div class="dish-region">ALGARVE • GÜNEY</div>
+            <h3 class="dish-title">Cataplana de Marisco</h3>
+            <p class="dish-desc">
+              Adını istiridye kabuğu şeklindeki kilitli bakır tencereden alan Algarve şöleni. Karides, kum midyesi, istiridye, kalamar, domates, renkli biber ve taze kişniş buhar basıncıyla kendi suyunda ağır ağır pişer.
+            </p>
+            <ul class="dish-meta">
+              <li>🏺 <strong>Ekipman:</strong> Mağribi döneminden kalma geleneksel bakır Cataplana</li>
+              <li>🌿 <strong>Aroma:</strong> Taze kişniş (coentros), sarımsak, defne ve safran</li>
+              <li>🥖 <strong>Servis:</strong> Masada kapağı açılır, suyuna kızarmış ekmek banılır</li>
+            </ul>
+            <a href="#tarif-cataplana" class="recipe-jump-btn" data-recipe="tarif-cataplana">📖 Ev Yapımı Tarifi Gör</a>
+          </div>
+        </article>
+
+        <!-- 7. Polvo à Lagareiro -->
+        <article class="dish-card" data-category="deniz">
+          <div class="dish-img-wrap">
+            <img src="assets/images/polvo-lagareiro.jpg" alt="Polvo à Lagareiro - Zeytinyağlı Fırın Ahtapot" class="dish-img culture-img">
+            <span class="dish-tag">🐙 Gurme Klasik</span>
+          </div>
+          <div class="dish-body">
+            <div class="dish-region">BEIRA &amp; LİZBON</div>
+            <h3 class="dish-title">Polvo à Lagareiro</h3>
+            <p class="dish-desc">
+              "Zeytinyağı değirmencisi usulü ahtapot" anlamına gelir. Haşlandıktan sonra fırında dışı çıtır, içi lokum gibi olana dek kızartılan ahtapot kolları; "yumruklanmış" bebek patatesler (batatas a murro) ve bol sarımsaklı zeytinyağıyla servis edilir.
+            </p>
+            <ul class="dish-meta">
+              <li>🥔 <strong>Patates Tekniği:</strong> Kabuklu fırınlanıp hafifçe ezilerek yağ çektirilir</li>
+              <li>🫒 <strong>Ana Malzeme:</strong> Birinci sınıf Portekiz sızma zeytinyağı</li>
+              <li>🌿 <strong>Son Dokunuş:</strong> Kıyılmış kişniş veya maydanoz</li>
+            </ul>
+            <a href="#tarif-polvo" class="recipe-jump-btn" data-recipe="tarif-polvo">📖 Ev Yapımı Tarifi Gör</a>
+          </div>
+        </article>
+
+        <!-- 8. Arroz de Marisco -->
+        <article class="dish-card" data-category="deniz">
+          <div class="dish-img-wrap">
+            <img src="assets/images/arroz-de-marisco.jpg" alt="Arroz de Marisco - Deniz Mahsullü Sulu Pilav" class="dish-img culture-img">
+            <span class="dish-tag">🍚 Sahil Lezzeti</span>
+          </div>
+          <div class="dish-body">
+            <div class="dish-region">MARINHA GRANDE • ORTA BATI</div>
+            <h3 class="dish-title">Arroz de Marisco</h3>
+            <p class="dish-desc">
+              İspanyol paellasının aksine Portekiz'de pilav sulu ve yoğun soslu pişirilir. Karides kabuklarından kaynatılan zengin balık suyunda pişen Carolino pirinci; yengeç, midye, karides ve taze kişnişle toprak güveçte sunulur.
+            </p>
+            <ul class="dish-meta">
+              <li>🌾 <strong>Pirinç Türü:</strong> Nişastalı kısa taneli Portekiz Carolino pirinci</li>
+              <li>🌶️ <strong>Baharat:</strong> Hafif acı Piri-Piri ve tatlı kırmızı toz biber</li>
+              <li>🍲 <strong>Kıvam:</strong> Sulu (malandrinho) kıvamda sıcak servis</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 9. Bifana Portuguesa -->
+        <article class="dish-card" data-category="et-corba">
+          <div class="dish-img-wrap">
+            <img src="assets/images/bifana-portuguesa.jpg" alt="Bifana Portuguesa - Geleneksel Sokak Sandviçi" class="dish-img culture-img">
+            <span class="dish-tag">🥖 Sokak Lezzeti</span>
+          </div>
+          <div class="dish-body">
+            <div class="dish-region">VENDAS NOVAS • ALENTEJO</div>
+            <h3 class="dish-title">Bifana Portuguesa</h3>
+            <p class="dish-desc">
+              Portekizlilerin günün her saatinde tükettiği hızlı ve efsanevi sokak sandviçi. Sarımsak, defne yaprağı ve baharatlı sosla marine edilip incecik dilimlenmiş lokum gibi etler, çıtır <em>papo-seco</em> ekmeğinin arasına doldurulur.
+            </p>
+            <ul class="dish-meta">
+              <li>🔥 <strong>Sos Seçimi:</strong> Sarı hardal ve acı piri-piri yağı ile</li>
+              <li>🥖 <strong>Ekmek:</strong> Dışı çıtır, içi yumuşak geleneksel Portekiz ekmeği</li>
+              <li>💰 <strong>Fiyat/Kültür:</strong> Yerel kafe ve tascada ~3-4 €'ya bulunur</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 10. Vinho do Porto & Ginjinha -->
+        <article class="dish-card" data-category="icecek">
+          <div class="dish-img-wrap">
+            <img src="assets/images/vinho-do-porto.jpg" alt="Vinho do Porto - Porto Şarap Mahzenleri" class="dish-img culture-img">
+            <span class="dish-tag">🍷 Dünya Mirası İçecek</span>
+          </div>
+          <div class="dish-body">
+            <div class="dish-region">DOURO VADİSİ &amp; ÓBİDOS</div>
+            <h3 class="dish-title">Porto Şarabı, Vinho Verde &amp; Ginjinha</h3>
+            <p class="dish-desc">
+              Douro Vadisi'nin teraslı bağlarından Vila Nova de Gaia mahzenlerine taşınan tatlı ve güçlü <strong>Vinho do Porto</strong>, kuzeyin hafif köpüklü genç içeceği <strong>Vinho Verde</strong> ve çikolata kadehinde sunulan vişne likörü <strong>Ginjinha</strong> Portekiz içecek kültürünün zirvesidir.
+            </p>
+            <ul class="dish-meta">
+              <li>🍒 <strong>Ginjinha:</strong> Lizbon Rossio ve Óbidos'ta çikolata kapta ikram edilir</li>
+              <li>🍇 <strong>UNESCO:</strong> Alto Douro Bağcılık Bölgesi Dünya Mirası Listesi'ndedir</li>
+              <li>☕ <strong>Kahve:</strong> Bica (espresso) ve Galão (bol sütlü uzun kahve)</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- BÖLÜM 2: ADIM ADIM EV YAPIMI TARİF DEFTERİ -->
+    <section id="tarif-defteri" style="margin-bottom: 4rem;">
+      <div style="text-align: center; margin-bottom: 2.5rem;">
+        <span style="color: var(--pt-gold); font-weight: 700; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px;">Evde Deneyebileceğiniz Orijinal Reçeteler</span>
+        <h2 style="font-family: 'Cinzel', serif; font-size: 2.2rem; color: #fff; margin-top: 0.4rem;">Geleneksel Portekiz Yemek Tarifleri</h2>
+        <p style="color: var(--text-muted); max-width: 720px; margin: 0.6rem auto 0;">
+          Malzemelerin üzerine tıklayarak hazırlık listenizi işaretleyebilir, adım adım tariflerle Portekiz mutfağını evinize taşıyabilirsiniz:
+        </p>
+      </div>
+
+      <div class="recipes-grid">
+
+        <!-- TARİF 1: PASTEL DE NATA -->
+        <div class="recipe-card" id="tarif-pastel-de-nata">
+          <div class="recipe-header">
+            <div>
+              <h3 class="recipe-title">1. Pastel de Nata Tarifi</h3>
+              <p class="recipe-sub">Portekiz'in efsanevi karamelize muhallebili tartı (12 Adet)</p>
+            </div>
+            <div class="recipe-badges">
+              <span class="recipe-badge">⏱️ 45 dk</span>
+              <span class="recipe-badge">⭐ Orta Zorluk</span>
+            </div>
+          </div>
+
+          <div class="recipe-columns">
+            <div>
+              <div class="recipe-box-title">🛒 Malzemeler</div>
+              <ul class="ingredient-list">
+                <li><input type="checkbox"> 1 rulo hazır milföy hamuru</li>
+                <li><input type="checkbox"> 500 ml tam yağlı süt</li>
+                <li><input type="checkbox"> 6 adet yumurta sarısı</li>
+                <li><input type="checkbox"> 200 g toz şeker</li>
+                <li><input type="checkbox"> 40 g un + 100 ml su (şerbet için)</li>
+                <li><input type="checkbox"> 1 adet çubuk tarçın</li>
+                <li><input type="checkbox"> 1 adet limonun kabuğu (bütün)</li>
+                <li><input type="checkbox"> Üzeri için toz tarçın</li>
+              </ul>
+            </div>
+            <div>
+              <div class="recipe-box-title">👨‍🍳 Hazırlanışı</div>
+              <ol class="steps-list">
+                <li><strong>Hamur Rulosu:</strong> Milföy hamurunu rulo yapıp 12 eşit parçaya kesin. Muffin kalıplarını yağlayıp her parçayı parmaklarınızla kenarları ince kalacak şekilde kalıba yayın.</li>
+                <li><strong>Şerbet:</strong> Su, şeker, çubuk tarçın ve limon kabuğunu kaynatıp 3-4 dk şerbet kıvamına getirin.</li>
+                <li><strong>Muhallebi:</strong> Unu soğuk sütle pürüzsüz çırpın, ocakta koyulaşana kadar karıştırın. Ilıyan şerbeti tarçın ve limonu çıkararak süte ekleyin.</li>
+                <li><strong>Yumurta Sarıları:</strong> Karışım ılındıktan sonra çırpılmış yumurta sarılarını hızlıca yedirip süzün.</li>
+                <li><strong>Pişirme:</strong> Kalıpları 3/4 oranında doldurun. Fırının en yüksek ayarında (250°C-270°C) üstleri karamelize siyah benekler alana kadar 12-15 dk pişirin.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="chef-tip">
+            💡 <strong>Şefin İpucu:</strong> Fırın ne kadar sıcak olursa milföy o kadar kat kat çıtır olur ve üstündeki yanık karamel görünümü o kadar otantik çıkar.
+          </div>
+        </div>
+
+        <!-- TARİF 2: BACALHAU À BRÁS -->
+        <div class="recipe-card" id="tarif-bacalhau">
+          <div class="recipe-header">
+            <div>
+              <h3 class="recipe-title">2. Bacalhau à Brás Tarifi</h3>
+              <p class="recipe-sub">Kibrit patatesli ve zeytinli morina balığı (4 Kişilik)</p>
+            </div>
+            <div class="recipe-badges">
+              <span class="recipe-badge">⏱️ 35 dk</span>
+              <span class="recipe-badge">🐟 Ana Yemek</span>
+            </div>
+          </div>
+
+          <div class="recipe-columns">
+            <div>
+              <div class="recipe-box-title">🛒 Malzemeler</div>
+              <ul class="ingredient-list">
+                <li><input type="checkbox"> 400 g tuzu alınmış morina balığı (veya taze mezgit/morina)</li>
+                <li><input type="checkbox"> 400 g ince kibrit doğranmış patates</li>
+                <li><input type="checkbox"> 2 adet büyük kuru soğan (piyazlık)</li>
+                <li><input type="checkbox"> 3 diş sarımsak</li>
+                <li><input type="checkbox"> 6 adet yumurta</li>
+                <li><input type="checkbox"> 4 yemek kaşığı Portekiz zeytinyağı</li>
+                <li><input type="checkbox"> 1 avuç siyah zeytin &amp; taze maydanoz</li>
+                <li><input type="checkbox"> 1 defne yaprağı, karabiber</li>
+              </ul>
+            </div>
+            <div>
+              <div class="recipe-box-title">👨‍🍳 Hazırlanışı</div>
+              <ol class="steps-list">
+                <li><strong>Balığı Haşlama:</strong> Morina filetolarını kaynar suda 6-8 dk haşlayıp kılçıklarını temizleyin ve elinizle iri lifler halinde didikleyin.</li>
+                <li><strong>Kibrit Patates:</strong> Çok ince jülyen doğradığınız patatesleri kızgın yağda altın sarısı ve çıtır olana kadar kızartıp kağıt havluya alın.</li>
+                <li><strong>Soğan Sote:</strong> Geniş tavada zeytinyağı, piyazlık soğan, sarımsak ve defne yaprağını soğanlar saydamlaşana dek soteleyin.</li>
+                <li><strong>Birleştirme:</strong> Didiklenmiş balığı ve kızarmış patatesleri tavaya ekleyip harmanlayın.</li>
+                <li><strong>Kremamsı Yumurta:</strong> Ocağı kısığa alıp çırpılmış yumurtaları dökün; yumurta tamamen katılaşmadan, kremamsı kaldığı anda ocaktan alıp zeytin ve maydanozla servis edin.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="chef-tip">
+            💡 <strong>Şefin İpucu:</strong> Bacalhau à Brás'ın sırrı yumurtayı kurutmamaktır; omlet gibi katı olmamalı, ipeksi bir sos gibi patateslere sarılmalıdır.
+          </div>
+        </div>
+
+        <!-- TARİF 3: CALDO VERDE -->
+        <div class="recipe-card" id="tarif-caldo-verde">
+          <div class="recipe-header">
+            <div>
+              <h3 class="recipe-title">3. Caldo Verde Tarifi</h3>
+              <p class="recipe-sub">Portekiz'in geleneksel kara lahanalı yeşil çorbası (6 Kişilik)</p>
+            </div>
+            <div class="recipe-badges">
+              <span class="recipe-badge">⏱️ 40 dk</span>
+              <span class="recipe-badge">🥣 Çorba</span>
+            </div>
+          </div>
+
+          <div class="recipe-columns">
+            <div>
+              <div class="recipe-box-title">🛒 Malzemeler</div>
+              <ul class="ingredient-list">
+                <li><input type="checkbox"> 5 adet orta boy nişastalı patates</li>
+                <li><input type="checkbox"> 1 demet kara lahana (ince kıyılmış)</li>
+                <li><input type="checkbox"> 1 adet büyük soğan &amp; 3 diş sarımsak</li>
+                <li><input type="checkbox"> 150 g ince dilimlenmiş sucuk / chouriço</li>
+                <li><input type="checkbox"> 1.5 litre su veya tavuk suyu</li>
+                <li><input type="checkbox"> 4 yemek kaşığı sızma zeytinyağı</li>
+                <li><input type="checkbox"> Tuz ve taze çekilmiş karabiber</li>
+              </ul>
+            </div>
+            <div>
+              <div class="recipe-box-title">👨‍🍳 Hazırlanışı</div>
+              <ol class="steps-list">
+                <li><strong>Sebze Tabanı:</strong> Tencereye zeytinyağı, doğranmış soğan ve sarımsağı alıp 3 dakika kavurun. Küp doğranmış patatesleri ve suyu ekleyin.</li>
+                <li><strong>Püre Aşaması:</strong> Patatesler tamamen yumuşayana kadar yaklaşık 20 dk kaynatın, ardından el blenderı ile pürüzsüz bir krema haline getirin.</li>
+                <li><strong>Lahana İlavesi:</strong> Saplarından ayrılıp sigara kağıdı gibi çok ince kıyılmış kara lahanayı kaynayan patates çorbasına ekleyin.</li>
+                <li><strong>Pişirme:</strong> Lahananın rengi canlı yeşil kalacak şekilde kapağı açık olarak sadece 5-7 dakika kaynatın.</li>
+                <li><strong>Servis:</strong> Ayrı tavada hafifçe kızartılmış sosis dilimlerini kaselere paylaştırıp üzerine çiğ zeytinyağı gezdirin.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="chef-tip">
+            💡 <strong>Şefin İpucu:</strong> Lahanayı ne kadar ince doğrarsanız çorbanın dokusu o kadar otantik olur. Mısır ekmeği ile servis edilmesi adettendir.
+          </div>
+        </div>
+
+        <!-- TARİF 4: FRANCESINHA -->
+        <div class="recipe-card" id="tarif-francesinha">
+          <div class="recipe-header">
+            <div>
+              <h3 class="recipe-title">4. Francesinha Tarifi</h3>
+              <p class="recipe-sub">Porto usulü özel soslu ve peynirli efsane sandviç (2 Kişilik)</p>
+            </div>
+            <div class="recipe-badges">
+              <span class="recipe-badge">⏱️ 50 dk</span>
+              <span class="recipe-badge">🥪 Porto Klasiği</span>
+            </div>
+          </div>
+
+          <div class="recipe-columns">
+            <div>
+              <div class="recipe-box-title">🛒 Malzemeler</div>
+              <ul class="ingredient-list">
+                <li><input type="checkbox"> 6 dilim kalın tost / sandviç ekmeği</li>
+                <li><input type="checkbox"> 2 adet ince dövülmüş dana biftek</li>
+                <li><input type="checkbox"> 4 dilim jambon + 4 adet ızgara sosis</li>
+                <li><input type="checkbox"> 10-12 dilim kaşar / Edam peyniri</li>
+                <li><input type="checkbox"> 2 adet yumurta (üzeri için)</li>
+                <li><input type="checkbox"> <strong>Sos için:</strong> 400 ml domates püresi, 250 ml et suyu, 1 soğan, 2 diş sarımsak, 1 yemek kaşığı nişasta, piri-piri, defne</li>
+              </ul>
+            </div>
+            <div>
+              <div class="recipe-box-title">👨‍🍳 Hazırlanışı</div>
+              <ol class="steps-list">
+                <li><strong>Özel Sos:</strong> Soğan ve sarımsağı tereyağında kavurun; domates püresi, et suyu, defne ve acı biberi ekleyip 20 dk çektirin. Nişastayla kıvam verip blenderdan geçirin.</li>
+                <li><strong>Etleri Pişirme:</strong> Biftek ve uzunlamasına kesilmiş sosisleri tavada mühürleyip sıcak tutun.</li>
+                <li><strong>Katmanlama:</strong> Kızarmış ekmek üzerine jambon, biftek, ikinci ekmek, sosis ve üçüncü ekmeği koyun.</li>
+                <li><strong>Peynir Battaniyesi:</strong> Sandviçin her yanını peynir dilimleriyle tamamen kaplayıp 220°C fırında peynir eriyene dek 5 dk bekletin.</li>
+                <li><strong>Sunum:</strong> Derin bir tabağa alıp üstüne sahanda yumurta yerleştirin ve kaynar sıcaklıktaki bol sosu üzerine gezdirin.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="chef-tip">
+            💡 <strong>Şefin İpucu:</strong> Geleneksel Porto sunumunda sandviç mutlaka derin çorba tabağında ve yanında bol çıtır patatesle sosun içinde yüzerek servis edilir.
+          </div>
+        </div>
+
+        <!-- TARİF 5: POLVO À LAGAREIRO -->
+        <div class="recipe-card" id="tarif-polvo">
+          <div class="recipe-header">
+            <div>
+              <h3 class="recipe-title">5. Polvo à Lagareiro Tarifi</h3>
+              <p class="recipe-sub">Zeytinyağlı, sarımsaklı fırın ahtapot &amp; ezilmiş patates (4 Kişilik)</p>
+            </div>
+            <div class="recipe-badges">
+              <span class="recipe-badge">⏱️ 60 dk</span>
+              <span class="recipe-badge">🐙 Deniz Ürünü</span>
+            </div>
+          </div>
+
+          <div class="recipe-columns">
+            <div>
+              <div class="recipe-box-title">🛒 Malzemeler</div>
+              <ul class="ingredient-list">
+                <li><input type="checkbox"> 1.2 kg temizlenmiş bütün ahtapot</li>
+                <li><input type="checkbox"> 800 g bebek patates (kabuklu)</li>
+                <li><input type="checkbox"> 150 ml kaliteli sızma zeytinyağı</li>
+                <li><input type="checkbox"> 6 diş sarımsak (ince dilimlenmiş)</li>
+                <li><input type="checkbox"> 1 bütün kuru soğan (haşlama için)</li>
+                <li><input type="checkbox"> Deniz tuzu, taze kişniş veya maydanoz</li>
+              </ul>
+            </div>
+            <div>
+              <div class="recipe-box-title">👨‍🍳 Hazırlanışı</div>
+              <ol class="steps-list">
+                <li><strong>Ahtapot Haşlama:</strong> Ahtapotu bir bütün soğan ile birlikte tuzsuz suda yaklaşık 40 dk çatal batacak yumuşaklığa gelene kadar haşlayın.</li>
+                <li><strong>Yumruklu Patates:</strong> Yıkanmış bebek patatesleri iri deniz tuzuyla fırında 35 dk pişirin, ardından hafifçe bastırıp çatlatın (<em>batatas a murro</em>).</li>
+                <li><strong>Fırınlama:</strong> Ahtapot kollarını ayırıp patateslerle birlikte fırın tepsisine dizin. Üzerine bol zeytinyağı ve sarımsak döküp 200°C'de 15 dk kızartın.</li>
+                <li><strong>Servis:</strong> Tepsiden çıkan sıcak sarımsaklı yağı ahtapotun üzerine gezdirip taze kıyılmış kişniş serpin.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="chef-tip">
+            💡 <strong>Şefin İpucu:</strong> Ahtapotu haşlarken suya tuz atmayın; tuz etini sertleştirir. Tuzlamayı sadece fırına girerken yapın.
+          </div>
+        </div>
+
+        <!-- TARİF 6: CATAPLANA & SARDİNHAS -->
+        <div class="recipe-card" id="tarif-cataplana">
+          <div class="recipe-header">
+            <div>
+              <h3 class="recipe-title">6. Cataplana de Marisco Tarifi</h3>
+              <p class="recipe-sub">Algarve usulü buharda deniz mahsulleri güveci (4 Kişilik)</p>
+            </div>
+            <div class="recipe-badges">
+              <span class="recipe-badge">⏱️ 35 dk</span>
+              <span class="recipe-badge">🥘 Algarve Usulü</span>
+            </div>
+          </div>
+
+          <div class="recipe-columns">
+            <div>
+              <div class="recipe-box-title">🛒 Malzemeler</div>
+              <ul class="ingredient-list">
+                <li><input type="checkbox"> 400 g iri karides &amp; 400 g kum midyesi / siyah midye</li>
+                <li><input type="checkbox"> 300 g beyaz etli balık küpleri (levrek/morina)</li>
+                <li><input type="checkbox"> 1 adet kırmızı ve 1 adet yeşil kapya biber</li>
+                <li><input type="checkbox"> 3 adet olgun domates (halka doğranmış)</li>
+                <li><input type="checkbox"> 1 soğan, 4 diş sarımsak, 1 defne yaprağı</li>
+                <li><input type="checkbox"> 100 ml balık suyu, zeytinyağı, tatlı toz biber, kişniş</li>
+              </ul>
+            </div>
+            <div>
+              <div class="recipe-box-title">👨‍🍳 Hazırlanışı</div>
+              <ol class="steps-list">
+                <li><strong>Taban Dizilimi:</strong> Geniş kapaklı tencerenin veya bakır Cataplana'nın dibine zeytinyağı, halka soğan, sarımsak, biber ve domatesleri kat kat dizin.</li>
+                <li><strong>Deniz Mahsulleri:</strong> Balık küplerini, midyeleri ve karidesleri sebzelerin üzerine yerleştirin; tatlı toz biber ve balık suyunu ekleyin.</li>
+                <li><strong>Buharda Pişirme:</strong> Kapağı sıkıca kapatıp orta-kısık ateşte midyeler tamamen açılıp balıklar pişene kadar 15-18 dk buharda pişirin.</li>
+                <li><strong>Sunum:</strong> Ocağı kapatınca bol taze kişniş serpip kızarmış köy ekmeği ile doğrudan tenceresinde masaya getirin.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="chef-tip" id="tarif-sardinhas">
+            🔥 <strong>Hızlı İpucu (Sardinhas Assadas):</strong> Taze sardalyaların içini temizlemeden iri deniz tuzuyla ovalayıp 20 dk bekletin, ardından kızgın kömür ızgarada her yüzünü 3-4 dk pişirip sıcak ekmeğin üzerine alın!
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- BÖLÜM 3: PORTEKİZ SOFRA KÜLTÜRÜ & GASTRONOMİ SÖZLÜĞÜ -->
+    <section id="sofra-kulturu" style="margin-bottom: 3rem;">
+      <div style="text-align: center; margin-bottom: 2.2rem;">
+        <span style="color: var(--pt-gold); font-weight: 700; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px;">Pratik Gastronomi Bilgileri</span>
+        <h2 style="font-family: 'Cinzel', serif; font-size: 2.2rem; color: #fff; margin-top: 0.4rem;">Portekiz Sofra Kültürü &amp; Terimler</h2>
+      </div>
+
+      <div class="culture-tips-grid">
+        <div class="tip-card">
+          <h4>🫒 "Couvert" Kuralı Nedir?</h4>
+          <p>
+            Portekiz restoranlarında siz sipariş vermeden masaya zeytin, tereyağı, peynir ve sıcak ekmek sepeti (<em>couvert</em>) bırakılır. Bunlar ücretsiz ikram değildir; yalnızca yedikleriniz hesaba eklenir. İstemiyorsanız dokunmamanız yeterlidir.
+          </p>
+        </div>
+
+        <div class="tip-card">
+          <h4>🏠 Tasca &amp; Marisqueira</h4>
+          <p>
+            <strong>Tasca:</strong> Geleneksel, samimi aile işletmesi lokantalarıdır; ev yapımı yemekler uygun fiyata sunulur.<br>
+            <strong>Marisqueira:</strong> Yalnızca taze kabuklu deniz ürünleri ve ızgara balıklarda uzmanlaşmış deniz restoranlarıdır.
+          </p>
+        </div>
+
+        <div class="tip-card">
+          <h4>☕ Portekiz Kahve Sözlüğü</h4>
+          <p>
+            <strong>Bica:</strong> Lizbon'da kısa sert espresso.<br>
+            <strong>Cimbalino:</strong> Porto'da espresso.<br>
+            <strong>Galão:</strong> Uzun cam bardakta bol sütlü kahve.<br>
+            <strong>Meia de Leite:</strong> Yarı kahve yarı sıcak süt.
+          </p>
+        </div>
+
+        <div class="tip-card">
+          <h4>🌶️ Piri-Piri Sosunun Hikayesi</h4>
+          <p>
+            Portekizli denizcilerin Afrika keşifleri sırasında Mozambik ve Angola'dan getirdikleri "kuş gözü" acı biberlerinden doğmuştur. Özellikle kömür ateşinde pişirilen <em>Frango no Churrasco</em> (piri-piri soslu tavuk) ülkenin en sevilen lezzetlerindendir.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ALT BİLGİ (FOOTER) -->
+  <footer class="main-footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <img src="assets/images/flag-of-portugal.svg" alt="Portekiz Bayrağı" class="logo-flag-icon">
+        <span class="logo-text" style="font-size: 1.1rem;">PORTUGAL</span>
+      </div>
+      <p class="footer-text">
+        © 2026 Portekiz Tanıtım Portalı. Hafta 5: Portekiz Mutfağı ve Tarifler.
+      </p>
+      <ul class="footer-quick-links">
+        <li><a href="index.html">Ana Sayfa</a></li>
+        <li><a href="cografya.html">Coğrafya</a></li>
+        <li><a href="tarih.html">Tarih</a></li>
+        <li><a href="kultur.html">Kültür</a></li>
+        <li><a href="turizm.html">Turizm</a></li>
+        <li><a href="mutfak.html">Mutfak</a></li>
+        <li><a href="ekonomi.html">Ekonomi</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Genel JS (Lightbox desteği vb.) -->
+  <script src="js/main.js"></script>
+
+  <!-- Mutfak Sayfası Etkileşimleri -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Lezzet Kategori Filtresi
+      const filterBtns = document.querySelectorAll('.food-filter-btn');
+      const dishCards = document.querySelectorAll('.dish-card');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const filter = btn.dataset.filter;
+          dishCards.forEach(card => {
+            if (filter === 'all' || card.dataset.category === filter) {
+              card.style.display = 'flex';
+              card.style.animation = 'fadeIn 0.35s ease';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+
+      // 2. Malzeme İşaretleme (Alışveriş / Hazırlık Listesi)
+      document.querySelectorAll('.ingredient-list li').forEach(li => {
+        const cb = li.querySelector('input[type="checkbox"]');
+        li.addEventListener('click', (e) => {
+          if (e.target !== cb) {
+            cb.checked = !cb.checked;
+          }
+          li.classList.toggle('checked', cb.checked);
+        });
+      });
+
+      // 3. Tarif Kartı Vurgulama
+      document.querySelectorAll('.recipe-jump-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.dataset.recipe;
+          document.querySelectorAll('.recipe-card').forEach(c => c.classList.remove('highlighted'));
+          const target = document.getElementById(targetId);
+          if (target) {
+            target.classList.add('highlighted');
+            setTimeout(() => target.classList.remove('highlighted'), 2600);
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
